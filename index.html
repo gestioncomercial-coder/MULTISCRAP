@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Scrap × Xperts Consulting — Propuesta Comercial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde:        #2ecc40;
+  --verde-oscuro: #1a8c2a;
+  --verde-suave:  #e6f9e8;
+  --azul:         #1a5aad;
+  --azul-oscuro:  #0f3d7a;
+  --azul-suave:   #e8f0fb;
+  --negro:        #111111;
+  --gris-claro:   #f5f7f2;
+  --gris:         #8a9a8e;
+  --blanco:       #ffffff;
+  --texto:        #1a2218;
+  --texto-suave:  #4a5e48;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--blanco); color: var(--texto); overflow-x: hidden; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(46,204,64,.04) 47px, rgba(46,204,64,.04) 48px),
+    repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(46,204,64,.04) 47px, rgba(46,204,64,.04) 48px);
+}
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 52px; height: 66px;
+  background: rgba(17,17,17,.97); border-bottom: 3px solid var(--verde);
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-mo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; color: var(--verde); letter-spacing: .04em; }
+.nav-mo span { color: var(--blanco); }
+.nav-sep { color: rgba(255,255,255,.25); font-size: 20px; }
+.nav-xp { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: rgba(255,255,255,.7); letter-spacing: .08em; }
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav ul a { text-decoration: none; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.55); transition: color .2s; }
+nav ul a:hover { color: var(--verde); }
+.nav-cta {
+  background: var(--verde); color: var(--negro); border: none; border-radius: 5px; padding: 9px 20px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px;
+  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.nav-cta:hover { background: #3de052; transform: translateY(-1px); }
+/* HERO */
+.hero {
+  min-height: 100vh; background: var(--negro);
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  align-items: center; padding: 120px 64px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(-55deg, transparent 0px, transparent 60px, rgba(46,204,64,.025) 60px, rgba(46,204,64,.025) 62px);
+}
+.hero-accent {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+  background: linear-gradient(160deg, #0a1f0a 0%, #0f2d0f 100%);
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 52px;
+}
+.hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--verde); margin-bottom: 24px; }
+.hero-tag .dot { width: 7px; height: 7px; background: var(--verde); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 68px); line-height: 1.0; color: var(--blanco); margin-bottom: 22px; text-transform: uppercase; letter-spacing: .01em; }
+.hero h1 span { color: var(--verde); }
+.hero p { font-size: 15.5px; line-height: 1.8; color: rgba(255,255,255,.65); max-width: 480px; margin-bottom: 40px; }
+.hero-btns { display: flex; gap: 14px; }
+.btn-v { background: var(--verde); color: var(--negro); border: none; border-radius: 5px; padding: 14px 28px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .25s; text-decoration: none; display: inline-block; }
+.btn-v:hover { background: #3de052; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,204,64,.4); }
+.btn-w { background: transparent; color: rgba(255,255,255,.8); border: 2px solid rgba(255,255,255,.2); border-radius: 5px; padding: 12px 28px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .25s; text-decoration: none; display: inline-block; }
+.btn-w:hover { border-color: var(--verde); color: var(--verde); }
+.hero-stats { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+.hs { background: rgba(255,255,255,.05); border: 1px solid rgba(46,204,64,.2); border-radius: 10px; padding: 20px 26px; width: 240px; backdrop-filter: blur(8px); transition: background .25s; }
+.hs:hover { background: rgba(46,204,64,.1); border-color: rgba(46,204,64,.5); }
+.hs .n { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 42px; color: var(--verde); line-height: 1; }
+.hs .l { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; line-height: 1.4; }
+.hs.feat { background: var(--verde); border-color: var(--verde); }
+.hs.feat .n { color: var(--negro); }
+.hs.feat .l { color: rgba(0,0,0,.65); }
+/* SECCIONES */
+section { padding: 96px 64px; }
+.s-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--verde-oscuro); margin-bottom: 14px; }
+.s-tag::before { content: ''; width: 28px; height: 2px; background: var(--verde); }
+h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 3.5vw, 48px); line-height: 1.08; text-transform: uppercase; letter-spacing: .01em; margin-bottom: 14px; }
+h2 span { color: var(--verde-oscuro); }
+.sub { font-size: 15px; line-height: 1.8; color: var(--texto-suave); max-width: 560px; margin-bottom: 52px; }
+/* DIAGNÓSTICO */
+.diag { background: var(--negro); }
+.diag .s-tag { color: var(--verde); }
+.diag .s-tag::before { background: var(--verde); }
+.diag h2 { color: var(--blanco); }
+.diag h2 span { color: var(--verde); }
+.diag .sub { color: rgba(255,255,255,.6); }
+.dg { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.dc { background: #181818; padding: 32px; border-top: 3px solid #333; transition: border-top-color .25s, background .25s; }
+.dc:hover { border-top-color: var(--verde); background: #1e1e1e; }
+.dc-ico { font-size: 30px; margin-bottom: 14px; }
+.dc h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: .02em; color: var(--blanco); margin-bottom: 8px; }
+.dc p { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,.5); }
+/* SOLUCIONES */
+.sol { background: var(--gris-claro); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 44px; }
+.tb { padding: 9px 18px; border-radius: 4px; border: 2px solid transparent; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .2s; background: #e0e8e0; color: var(--texto-suave); }
+.tb.on { background: var(--negro); color: var(--verde); border-color: var(--negro); }
+.tb:hover:not(.on) { border-color: var(--verde-oscuro); color: var(--verde-oscuro); }
+.sc { display: none; }
+.sc.on { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+.sc-left h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 10px; }
+.sc-left .desc { font-size: 14.5px; line-height: 1.75; color: var(--texto-suave); margin-bottom: 28px; }
+.fl { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.fl li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.55; }
+.fl li::before { content: '✓'; flex-shrink: 0; width: 18px; height: 18px; background: var(--negro); color: var(--verde); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; margin-top: 1px; border-radius: 3px; }
+.sc-right { display: flex; flex-direction: column; gap: 12px; }
+.mc { background: var(--blanco); border-radius: 8px; padding: 18px 22px; border-left: 4px solid var(--verde); box-shadow: 0 2px 12px rgba(0,0,0,.06); transition: transform .2s, box-shadow .2s; }
+.mc:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(46,204,64,.15); }
+.mc h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; color: var(--negro); }
+.mc p { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
+/* POR QUÉ */
+.pq { background: var(--verde-oscuro); }
+.pq .s-tag { color: var(--verde); }
+.pq .s-tag::before { background: var(--verde); }
+.pq h2 { color: var(--blanco); }
+.pq h2 span { color: var(--verde); }
+.pq .sub { color: rgba(255,255,255,.7); }
+.pq-g { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.pqc { background: rgba(0,0,0,.2); border-radius: 10px; padding: 28px; border: 1px solid rgba(46,204,64,.2); transition: background .25s, border-color .25s; }
+.pqc:hover { background: rgba(46,204,64,.12); border-color: rgba(46,204,64,.5); }
+.pqc .pn { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 46px; color: var(--verde); line-height: 1; margin-bottom: 10px; }
+.pqc h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 7px; color: var(--blanco); }
+.pqc p { font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,.6); }
+/* ROADMAP */
+.road { background: var(--negro); }
+.road .s-tag { color: var(--verde); }
+.road .s-tag::before { background: var(--verde); }
+.road h2 { color: var(--blanco); }
+.road h2 span { color: var(--verde); }
+.road .sub { color: rgba(255,255,255,.6); }
+.rm { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; position: relative; }
+.rm::before { content: ''; position: absolute; top: 52px; left: 16.67%; right: 16.67%; height: 2px; background: linear-gradient(90deg, var(--verde), var(--verde-oscuro)); }
+.rph { padding: 0 24px; text-align: center; }
+.rph-c { width: 104px; height: 104px; border-radius: 50%; background: #1a1a1a; border: 3px solid var(--verde); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative; z-index: 1; box-shadow: 0 0 0 8px rgba(46,204,64,.08); font-family: 'Barlow Condensed', sans-serif; }
+.rph-lbl { font-size: 9px; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.5); }
+.rph-n { font-size: 34px; font-weight: 800; color: var(--verde); line-height: 1.1; font-family: 'Barlow Condensed', sans-serif; }
+.rph h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 7px; color: var(--blanco); }
+.rph p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.6; }
+/* CONTACTO */
+.cont { background: var(--gris-claro); }
+.cont-in { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.cont-l h2 { margin-bottom: 14px; }
+.cont-l p { font-size: 14.5px; line-height: 1.8; color: var(--texto-suave); margin-bottom: 32px; }
+.cpl { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.cpi { display: flex; align-items: center; gap: 14px; }
+.cpi-av { width: 52px; height: 52px; border-radius: 50%; background: var(--negro); color: var(--verde); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; flex-shrink: 0; border: 2px solid var(--verde); }
+.cpi-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; }
+.cpi-role { font-size: 12px; color: var(--texto-suave); }
+.cpi-val { font-size: 13px; color: var(--verde-oscuro); font-weight: 600; margin-top: 2px; }
+.cf { background: var(--negro); border-radius: 12px; padding: 40px; }
+.cf h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .04em; color: var(--blanco); margin-bottom: 24px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.4); margin-bottom: 6px; letter-spacing: .1em; text-transform: uppercase; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 11px 14px; border-radius: 5px; border: 1.5px solid #2a2a2a; font-family: 'Barlow', sans-serif; font-size: 13.5px; color: var(--blanco); background: #181818; transition: border-color .2s; outline: none; appearance: none; }
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,.25); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--verde); }
+.fg select { color: rgba(255,255,255,.7); }
+.fg select option { background: #111; color: var(--blanco); }
+.fg textarea { resize: vertical; min-height: 90px; }
+.btn-send { width: 100%; background: var(--verde); color: var(--negro); border: none; border-radius: 5px; padding: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .25s; }
+.btn-send:hover { background: #3de052; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,204,64,.4); }
+/* FOOTER */
+footer { background: #080808; color: rgba(255,255,255,.4); padding: 40px 64px; text-align: center; border-top: 3px solid var(--verde); }
+.ft-logos { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
+.ft-mo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; color: var(--verde); }
+.ft-mo span { color: var(--blanco); }
+.ft-sep { color: var(--verde); font-size: 20px; }
+.ft-xp { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; color: rgba(255,255,255,.8); }
+footer p { font-size: 11.5px; line-height: 1.8; }
+/* REVEAL */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.rv.in { opacity: 1; transform: translateY(0); }
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  nav ul { display: none; }
+  section { padding: 60px 24px; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero-accent { display: none; }
+  .dg, .pq-g { grid-template-columns: 1fr 1fr; }
+  .sc.on { grid-template-columns: 1fr; }
+  .cont-in { grid-template-columns: 1fr; }
+  .rm { grid-template-columns: 1fr; }
+  .rm::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-mo">M<span>ULTI</span>O<span>PERATION</span></span>
+    <span class="nav-sep">×</span>
+    <span class="nav-xp">XPERTS CONSULTING</span>
+  </div>
+  <ul>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#porque">Por qué Xperts</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Agendar reunión →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-tag"><span class="dot"></span> Propuesta Comercial · Mayo 2026</div>
+    <h1>Tecnología que <span>potencia</span> la gestión de Multi Scrap</h1>
+    <p>Xperts Consulting trae el ecosistema digital que Multi Scrap Operation necesita para escalar su operación, gestionar sus procesos ambientales con trazabilidad total y tomar mejores decisiones con datos en tiempo real.</p>
+    <div class="hero-btns">
+      <a href="#soluciones" class="btn-v">Ver soluciones →</a>
+      <a href="#contacto" class="btn-w">Agendar reunión</a>
+    </div>
+  </div>
+  <div class="hero-accent">
+    <div class="hero-stats">
+      <div class="hs">
+        <div class="n">3</div>
+        <div class="l">plantas operadoras: Campana, Zárate y RSU</div>
+      </div>
+      <div class="hs feat">
+        <div class="n">3</div>
+        <div class="l">soluciones complementarias listas para implementar</div>
+      </div>
+      <div class="hs">
+        <div class="n">+25</div>
+        <div class="l">años de experiencia en tecnología para industria y medio ambiente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="diag" id="diagnostico">
+  <div class="s-tag">Diagnóstico</div>
+  <h2>Los desafíos que enfrenta <span>hoy Multi Scrap</span></h2>
+  <p class="sub">Entendemos el negocio del tratamiento y reciclaje de residuos. Antes de proponer, escuchamos. Estos son los puntos críticos que identificamos en empresas como Multi Scrap:</p>
+  <div class="dg rv">
+    <div class="dc"><div class="dc-ico">📋</div><h3>Gestión de residuos sin trazabilidad digital</h3><p>Manifiestos, órdenes de retiro y certificados de disposición manejados en papel o planillas desconectadas. Sin historial digital ni integración con organismos reguladores.</p></div>
+    <div class="dc"><div class="dc-ico">🚛</div><h3>Logística de transporte sin seguimiento</h3><p>Flota de transporte de residuos peligrosos sin sistema de asignación de viajes, control de documentación por unidad ni seguimiento operativo en tiempo real.</p></div>
+    <div class="dc"><div class="dc-ico">🏭</div><h3>Operación de planta sin visión unificada</h3><p>Las plantas de Campana, Zárate y RSU operan con datos separados. Sin visibilidad consolidada de capacidad, stock de residuos y procesos activos.</p></div>
+    <div class="dc"><div class="dc-ico">🤝</div><h3>Clientes generadores sin portal de autogestión</h3><p>La relación con industrias y municipios se maneja por mail y teléfono. Sin portal: sin trazabilidad para el cliente, sin diferenciación frente a competidores.</p></div>
+    <div class="dc"><div class="dc-ico">🔗</div><h3>Proveedores sin gestión centralizada</h3><p>Proveedores de insumos, equipos y servicios gestionados de forma manual. Sin trazabilidad de órdenes, facturas ni performance de cada proveedor.</p></div>
+    <div class="dc"><div class="dc-ico">📊</div><h3>Sin datos consolidados para decidir</h3><p>Información de operaciones, costos y cumplimiento ambiental dispersa entre plantas. Imposible generar reportes ejecutivos o KPIs del negocio en tiempo real.</p></div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section class="sol" id="soluciones">
+  <div class="s-tag">Soluciones</div>
+  <h2>El ecosistema tecnológico <span>completo</span></h2>
+  <p class="sub">Xperts Consulting ofrece tres pilares que se complementan y escalan con la operación de Multi Scrap Operation y sus plantas.</p>
+
+  <div class="tabs">
+    <button class="tb on" onclick="showTab('erp',this)">01 · ERP TOTVS</button>
+    <button class="tb" onclick="showTab('portal',this)">02 · Portal Clientes & Proveedores</button>
+    <button class="tb" onclick="showTab('bi',this)">03 · BI & Analytics</button>
+  </div>
+
+  <!-- ERP -->
+  <div class="sc on rv" id="tab-erp">
+    <div class="sc-left">
+      <h3>ERP TOTVS Protheus</h3>
+      <p class="desc">El ERP líder de Latinoamérica, adaptado al negocio del tratamiento y reciclaje de residuos. Conecta compras, ventas, logística, operaciones de planta y finanzas en una sola plataforma.</p>
+      <ul class="fl">
+        <li>Gestión de manifiestos y certificados de disposición final digital integrada con OPDS y ACUMAR</li>
+        <li>Trazabilidad completa de residuos: desde el retiro hasta la disposición final certificada</li>
+        <li>Control operativo unificado de las 3 plantas: Campana, Zárate y RSU</li>
+        <li>Gestión de la flota de transporte: asignación de viajes, documentación y costos por unidad</li>
+        <li>Facturación electrónica integrada con AFIP para todos los servicios</li>
+        <li>Control de costos por proceso: landfarming, estabilización, reciclado y tratamiento físico-químico</li>
+        <li>Compras, órdenes de trabajo y gestión de proveedores totalmente integrados</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>📄 Manifiestos Digitales</h4><p>Gestión de manifiestos de residuos especiales con trazabilidad y firma digital. Integración con OPDS y organismos reguladores.</p></div>
+      <div class="mc"><h4>🚛 Gestión de Flota</h4><p>Asignación de viajes, seguimiento de unidades y control de documentación por conductor y carga peligrosa.</p></div>
+      <div class="mc"><h4>🏭 Control de Plantas</h4><p>Capacidad, stock de residuos, procesos activos y KPIs de cada planta en una sola pantalla.</p></div>
+      <div class="mc"><h4>💰 Finanzas & Tesorería</h4><p>Facturación, cobranzas, flujo de caja y rentabilidad por tipo de servicio y por cliente.</p></div>
+      <div class="mc"><h4>🔧 Órdenes de Trabajo</h4><p>Gestión del mantenimiento de equipos e instalaciones integrada al ERP para control total de costos.</p></div>
+    </div>
+  </div>
+
+  <!-- PORTAL -->
+  <div class="sc" id="tab-portal">
+    <div class="sc-left">
+      <h3>Portal de Clientes & Proveedores</h3>
+      <p class="desc">Una plataforma digital de doble entrada: para que los generadores de residuos gestionen su relación con Multi Scrap, y para que los proveedores del grupo operen de forma transparente y trazable.</p>
+      <ul class="fl">
+        <li>Solicitud de retiro de residuos online: tipo, volumen, urgencia y documentación adjunta</li>
+        <li>Seguimiento en tiempo real del estado de cada servicio: en transporte, en planta, procesado, certificado</li>
+        <li>Descarga de certificados de disposición final y manifiestos con firma digital válida para auditorías</li>
+        <li>Dashboard ambiental del cliente: residuos tratados, reciclados y dispuestos por período</li>
+        <li>Onboarding digital de proveedores con validación de CUIT, seguros y documentación legal</li>
+        <li>Órdenes de compra, cotizaciones y confirmaciones de proveedores en línea</li>
+        <li>Panel de SLAs y performance de cada proveedor del grupo</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>📱 Solicitud de Retiro Online</h4><p>Los clientes solicitan retiros desde el portal. Todo registrado, trazable y sin mails perdidos.</p></div>
+      <div class="mc"><h4>📑 Certificados Digitales</h4><p>Manifiestos y certificados de disposición con firma digital válida para auditorías ambientales.</p></div>
+      <div class="mc"><h4>🌱 Dashboard Ambiental</h4><p>Indicadores de residuos tratados y reciclados. Diferenciador clave frente a competidores del sector.</p></div>
+      <div class="mc"><h4>🤝 Portal de Proveedores</h4><p>Onboarding, órdenes de compra y performance de proveedores del grupo en un solo lugar.</p></div>
+      <div class="mc"><h4>💳 Estado de Cuenta</h4><p>Facturas, pagos y saldo disponibles para clientes y proveedores desde el portal, sin necesidad de llamar.</p></div>
+    </div>
+  </div>
+
+  <!-- BI -->
+  <div class="sc" id="tab-bi">
+    <div class="sc-left">
+      <h3>BI & Analytics — Inteligencia de Negocio</h3>
+      <p class="desc">Dashboards ejecutivos en tiempo real que consolidan la operación de las 3 plantas, los servicios, los costos y el cumplimiento ambiental de Multi Scrap en una sola pantalla, accesible desde cualquier dispositivo.</p>
+      <ul class="fl">
+        <li>Dashboard ejecutivo unificado: operación de Campana, Zárate y RSU en tiempo real</li>
+        <li>KPIs de volumen de residuos: ingresados, procesados, dispuestos y reciclados por planta</li>
+        <li>Rentabilidad por tipo de servicio, por cliente y por proceso de tratamiento</li>
+        <li>Indicadores de cumplimiento ambiental y reportes automáticos para organismos reguladores</li>
+        <li>Análisis de costos operativos: flota, planta, energía e insumos por período</li>
+        <li>Seguimiento del pipeline comercial: servicios cotizados, ganados y perdidos</li>
+        <li>Alertas automáticas ante desvíos de capacidad, vencimientos o incumplimientos</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>📊 Dashboard Ejecutivo</h4><p>Vista unificada de las 3 plantas con KPIs de operación, costos y cumplimiento en tiempo real.</p></div>
+      <div class="mc"><h4>♻️ KPIs Ambientales</h4><p>Volúmenes tratados, reciclados y dispuestos por tipo de residuo, cliente y período.</p></div>
+      <div class="mc"><h4>💰 Rentabilidad por Servicio</h4><p>Márgenes por tipo de tratamiento y por cliente. Identificá los servicios más y menos rentables.</p></div>
+      <div class="mc"><h4>📋 Reportes Regulatorios</h4><p>Generación automática de informes para OPDS, ACUMAR y otros organismos de control ambiental.</p></div>
+      <div class="mc"><h4>🔔 Alertas & Desvíos</h4><p>Notificaciones automáticas ante vencimientos de habilitaciones, desvíos operativos o sobrecargas de planta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="pq" id="porque">
+  <div class="s-tag">Por qué Xperts</div>
+  <h2>El partner tecnológico <span>ideal para Multi Scrap</span></h2>
+  <p class="sub">Más de 25 años acompañando empresas industriales, logísticas y ambientales. No somos un proveedor de software — somos un equipo que entiende la operación y acompaña hasta que la tecnología funciona de verdad.</p>
+  <div class="pq-g rv">
+    <div class="pqc"><div class="pn">+25</div><h3>Años de experiencia</h3><p>En implementación de ERP, portales y soluciones BI para industrias, empresas de servicios ambientales y logística.</p></div>
+    <div class="pqc"><div class="pn">+10</div><h3>Productos en portfolio</h3><p>ERP, portales y BI. Un solo interlocutor para todo el ecosistema tecnológico de Multi Scrap.</p></div>
+    <div class="pqc"><div class="pn">100%</div><h3>Foco en resultados</h3><p>No implementamos tecnología por implementar. Cada decisión está orientada a resultados medibles para Multi Scrap.</p></div>
+    <div class="pqc"><div class="pn">∞</div><h3>Soporte continuo</h3><p>Acompañamiento post-implementación y equipo disponible para crecer junto a las operaciones de Multi Scrap.</p></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road" id="roadmap">
+  <div class="s-tag">Plan de Trabajo</div>
+  <h2>De la propuesta al <span>resultado</span> en 3 fases</h2>
+  <p class="sub">Un camino claro, ordenado y con entregables concretos en cada etapa, adaptado al ritmo de Multi Scrap Operation.</p>
+  <div class="rm rv">
+    <div class="rph">
+      <div class="rph-c"><span class="rph-lbl">FASE</span><span class="rph-n">01</span></div>
+      <h3>Diagnóstico & Diseño</h3>
+      <p>Relevamiento de procesos actuales, mapeo de necesidades de cada planta y diseño de la solución a medida de Multi Scrap.</p>
+    </div>
+    <div class="rph">
+      <div class="rph-c"><span class="rph-lbl">FASE</span><span class="rph-n">02</span></div>
+      <h3>Implementación</h3>
+      <p>Puesta en marcha del ERP, portal de clientes y proveedores, y dashboards de BI. Migración de datos, parametrización e integraciones.</p>
+    </div>
+    <div class="rph">
+      <div class="rph-c"><span class="rph-lbl">FASE</span><span class="rph-n">03</span></div>
+      <h3>Go-Live & Acompañamiento</h3>
+      <p>Capacitación del equipo, salida productiva en vivo y soporte intensivo para asegurar la adopción en todas las plantas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="cont" id="contacto">
+  <div class="cont-in">
+    <div class="cont-l rv">
+      <div class="s-tag">Contacto</div>
+      <h2>¿Arrancamos a <span>trabajar juntos</span>?</h2>
+      <p>El primer paso es una reunión sin compromiso donde escuchamos, analizamos y proponemos. Con foco en la operación de Multi Scrap Operation y sus plantas.</p>
+      <ul class="cpl">
+        <li class="cpi">
+          <div class="cpi-av">AG</div>
+          <div>
+            <div class="cpi-name">Ana Gaudé</div>
+            <div class="cpi-role">CEO · Xperts Consulting</div>
+            <div class="cpi-val">+54 11 3914-4968</div>
+          </div>
+        </li>
+        <li class="cpi">
+          <div class="cpi-av">RP</div>
+          <div>
+            <div class="cpi-name">Rocío Pardo</div>
+            <div class="cpi-role">COO · Xperts Consulting</div>
+            <div class="cpi-val">+54 11 3233-5747</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="cf rv">
+      <h3>Solicitá una reunión</h3>
+      <div class="fg"><label>Nombre y apellido</label><input type="text" placeholder="Tu nombre completo"></div>
+      <div class="fg"><label>Email corporativo</label><input type="email" placeholder="tu@multiscrap.com.ar"></div>
+      <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+54 ..."></div>
+      <div class="fg">
+        <label>¿Qué solución te interesa?</label>
+        <select>
+          <option>ERP TOTVS Protheus</option>
+          <option>Portal de Clientes & Proveedores</option>
+          <option>BI & Analytics</option>
+          <option>Las 3 soluciones</option>
+        </select>
+      </div>
+      <div class="fg"><label>Comentario (opcional)</label><textarea placeholder="Contanos el desafío más urgente de Multi Scrap hoy..."></textarea></div>
+      <button class="btn-send" id="bsend">Quiero agendar mi reunión →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logos">
+    <span class="ft-mo">M<span>ULTI</span>O<span>PERATION</span></span>
+    <span class="ft-sep">×</span>
+    <span class="ft-xp">XPERTS CONSULTING</span>
+  </div>
+  <p>
+    <strong style="color:rgba(255,255,255,.7)">Propuesta comercial confidencial · Mayo 2026 · Buenos Aires, Argentina</strong><br>
+    Elaborada por Xperts Consulting para Multi Scrap Operation · Uso exclusivo interno.<br>
+    Las soluciones mencionadas corresponden al portfolio oficial de TOTVS y Xperts Consulting 2026.
+  </p>
+</footer>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.sc').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(t => t.classList.remove('on'));
+  document.getElementById('tab-' + id).classList.add('on');
+  el.classList.add('on');
+}
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.07 });
+document.querySelectorAll('.rv').forEach(r => obs.observe(r));
+document.getElementById('bsend').addEventListener('click', function() {
+  this.textContent = '✓ ¡Solicitud enviada! Te contactamos pronto.';
+  this.style.background = '#1a8c2a';
+  this.style.color = '#fff';
+});
+</script>
+</body>
+</html>
